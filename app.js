@@ -31,11 +31,22 @@ const posts = [
   ['Using AI in medical research and publishing', 'What to delegate, what to verify, and what must remain human. October 2026.', 'using-ai-in-medical-research-and'],
   ['Everything you know about spotting AI text is out of date', 'August 2026.', 'everything-you-know-about-spotting']
 ];
+/* Logos: start of the journal name, file in img/logos, width, height. Without a logo the card shows the name. */
+const logos = [
+  ['The Lancet Regional Health – Americas', 'lanam.svg', 168, 24],
+  ['The Lancet Digital Health', 'landig.svg', 110, 34],
+  ['Committee on Publication Ethics', 'cope.svg', 77, 48],
+  ['OncoDaily', 'oncodaily.svg', 116, 24]
+];
+const logo = j => {
+  const l = logos.find(([n]) => j.startsWith(n));
+  return l ? `<img src="img/logos/${l[1]}" width="${l[2]}" height="${l[3]}" alt="">` : `<em>${esc(j.split(',')[0])}</em>`;
+};
 const go = u => /\.pdf$/.test(u) ? 'PDF' : 'Read';
 const arr = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';
 
 $('cards').innerHTML = works.filter(w => w[0] === 'c').map(([, y, t, j, u]) =>
-  `<li><a href="${esc(u)}"><time>${y}</time><b>${esc(t)}</b><i>${esc(j)}</i><span>${go(u)} ${arr}</span></a></li>`).join('');
+  `<li><a href="${esc(u)}"><div class="src">${logo(j)}<time>${y}</time></div><b>${esc(t)}</b><i>${esc(j)}</i><span>${go(u)} ${arr}</span></a></li>`).join('');
 $('research').innerHTML = works.filter(w => w[0] === 'r').map(([, y, t, j, u]) =>
   `<li><a href="${esc(u)}"><time>${y}</time><span><b>${esc(t)}</b><i>${esc(j)}</i></span>${arr}</a></li>`).join('');
 $('talklist').innerHTML = talks.map(([t, w, u, l]) =>
